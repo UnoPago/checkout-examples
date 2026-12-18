@@ -71,3 +71,79 @@ h1 {
   font-size: 1.125rem;
   font-weight: 600;
 }
+
+.panel {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.panel p {
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+}
+
+.order-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-line,
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.order-line {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-total {
+  font-weight: 600;
+}
+
+.payment-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.625rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-surface);
+  text-decoration: none;
+  background: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.button-secondary {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.checkout-frame {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  border: 0;
+}
