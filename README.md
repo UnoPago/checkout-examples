@@ -7,6 +7,7 @@ Ejemplos de cómo integrar [UnoPago Checkout](https://documentacion.unopago.com/
 | Ejemplo | Stack | Integración |
 | --- | --- | --- |
 | [`nextjs-store-rest-api`](nextjs-store-rest-api/) | Next.js | Una tienda en línea que cobra con la página de pago hospedada y con el checkout embebido, llamando a la API REST sin el SDK. |
+| [`nextjs-store-sdk`](nextjs-store-sdk/) | Next.js | Una tienda en línea que cobra con la página de pago hospedada y con el checkout embebido, usando `@unopago/checkout-sdk` para crear la sesión, insertar el iframe y verificar los webhooks. |
 
 ## Cómo está organizado un ejemplo
 
@@ -28,6 +29,9 @@ Una carpeta se llama `<stack>-<caso de uso>-<integración>`, en minúsculas y co
 - [Desarrolladores](https://documentacion.unopago.com/desarrolladores)
 - [Sesiones de checkout](https://documentacion.unopago.com/desarrolladores/checkout/sesiones)
 - [Checkout embebido](https://documentacion.unopago.com/desarrolladores/checkout/checkout-embebido)
+- [SDK de checkout](https://documentacion.unopago.com/desarrolladores/checkout/sdk)
+- [Insertar el checkout con el SDK](https://documentacion.unopago.com/desarrolladores/checkout/sdk/insertar)
+- [Verificar webhooks con el SDK](https://documentacion.unopago.com/desarrolladores/checkout/sdk/webhooks)
 - [Configurar webhooks](https://documentacion.unopago.com/desarrolladores/webhooks/configurar)
 - [Verificar la firma](https://documentacion.unopago.com/desarrolladores/webhooks/verificar-la-firma)
 - [Entorno de prueba (sandbox)](https://documentacion.unopago.com/desarrolladores/sandbox)
