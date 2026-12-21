@@ -3,6 +3,10 @@
 
 export const CURRENCY = "USD";
 
+// Lo máximo de un producto por pedido. Lo comparten el carrito y el servidor: así el carrito
+// nunca arma un pedido que el servidor rechace.
+export const MAX_QUANTITY = 99;
+
 export type Product = {
   id: string;
   name: string;

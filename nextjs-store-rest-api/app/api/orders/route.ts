@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CURRENCY, findProduct } from "@/lib/catalog";
+import { CURRENCY, findProduct, MAX_QUANTITY } from "@/lib/catalog";
 import { requireEnv } from "@/lib/env";
 import { saveOrder, type Order, type OrderItem } from "@/lib/orders";
 import { createCheckoutSession, UnoPagoApiError, type CheckoutSession } from "@/lib/unopago";
@@ -11,7 +11,7 @@ const orderRequestSchema = z.object({
     .array(
       z.object({
         productId: z.string(),
-        quantity: z.number().int().min(1).max(99),
+        quantity: z.number().int().min(1).max(MAX_QUANTITY),
       }),
     )
     .min(1)

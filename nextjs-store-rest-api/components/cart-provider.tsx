@@ -2,10 +2,9 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { z } from "zod";
-import { findProduct } from "@/lib/catalog";
+import { findProduct, MAX_QUANTITY } from "@/lib/catalog";
 
 const STORAGE_KEY = "carrito";
-const MAX_QUANTITY = 99;
 
 // El carrito vive solo en el navegador: el servidor no tiene nada que guardar hasta que existe
 // un pedido. Cada línea es un producto y su cantidad, nunca un precio: el precio lo pone el
