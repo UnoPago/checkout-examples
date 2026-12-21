@@ -2,9 +2,9 @@ import { verifyCheckoutWebhookSignature } from "@unopago/checkout-sdk/webhooks";
 import { requireEnv } from "@/lib/env";
 import { applyCheckoutEvent, type ApplyResult } from "@/lib/orders";
 
-// UnoPago reintenta una entrega que recibe un 5xx y toma cualquier otro código que no sea 2xx
-// como definitivo. Por eso solo un fallo al guardar responde 500, y una entrega que no cambia
-// nada responde 200.
+// UnoPago reintenta una entrega que no recibe respuesta o que recibe 408, 429 o un 5xx, y toma
+// cualquier otro código que no sea 2xx como definitivo. Por eso solo un fallo al guardar
+// responde 500, y una entrega que no cambia nada responde 200.
 export async function POST(request: Request) {
   // El SDK calcula la firma sobre el cuerpo crudo, así que se lee como texto y nunca con
   // request.json(): volver a convertir el JSON en texto no siempre da los mismos caracteres.

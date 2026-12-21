@@ -112,7 +112,7 @@ Las reglas que conviene copiar:
 
 - Un pedido solo pasa a `PAID` en el webhook. Que el comprador llegue a `successUrl`, o que el SDK llame a `onSuccess`, no cambia el pedido: son señales para la interfaz, no pruebas de pago.
 - El pedido cambia según el `eventType`, nunca según los campos de la sesión. `checkout_session_paid` lo marca pagado desde cualquier estado, también vencido, porque un pago bancario que empezó antes de vencer puede confirmarse después. `checkout_session_expired` y `checkout_session_canceled` solo cierran un pedido pendiente.
-- El webhook responde `400` cuando el SDK no acepta la entrega, por su firma o porque el cuerpo no es una entrega; `500` solo cuando no pudo guardar o falta `UNOPAGO_WEBHOOK_SECRET`; y `200` a todo lo demás, también a un evento que el SDK no conoce o a un pedido que no existe. UnoPago reintenta un `5xx`, pero no un `400`.
+- El webhook responde `400` cuando el SDK no acepta la entrega, por su firma o porque el cuerpo no es una entrega; `500` solo cuando no pudo guardar o falta `UNOPAGO_WEBHOOK_SECRET`; y `200` a todo lo demás, también a un evento que el SDK no conoce o a un pedido que no existe. UnoPago reintenta una entrega que no recibe respuesta o que recibe `408`, `429` o un `5xx`, pero no una que recibe `400`.
 - El SDK no reintenta una llamada que falló. Si la sesión no se crea, la tienda responde con un error y el comprador vuelve a tocar **Ir a pagar**.
 
 La tienda se entera del pago solo por el webhook. La documentación permite también confirmarlo leyendo la sesión con `checkout.checkoutSessions.get(id)` y revisando que su `status` sea `PAID`.
