@@ -121,6 +121,7 @@ La tienda se entera del pago solo por el webhook. La documentación permite tamb
 
 - **Un origen `https`.** Pon en `APP_URL` el origen público de tu tienda. Fuera de `localhost`, la API solo acepta orígenes `https` en `iframeAllowedOrigins`, y rechaza la sesión si no.
 - **Una base de datos.** `.data/store.json` sirve para un solo proceso: no funciona en un hosting serverless ni con varias instancias. Guarda el `id` de cada evento en la misma transacción que el cambio del pedido, como hace `lib/orders.ts`, para que un reintento de UnoPago no se aplique dos veces.
+- **Un límite para crear pedidos.** `POST /api/orders` no pide que el comprador se identifique ni limita cuántas veces lo llaman: cualquiera puede llamarlo en bucle, y cada llamada crea una sesión de checkout en tu cuenta de UnoPago y guarda un pedido. Ponle delante la autenticación de tu tienda o, si vendes sin cuenta, un límite de peticiones por IP o un captcha.
 - **Tu cuenta real.** Crea una llave `up_live_` en tu cuenta real, con **Modo de prueba** apagado, y dale solo los permisos que la tienda usa: si le falta uno, el `403` de UnoPago lo nombra. Registra allí tu endpoint de webhooks: tiene su propio secreto. Si un mismo servidor recibe eventos de prueba y reales, no entregues un pedido por un evento con `livemode: false`: el evento que devuelve el SDK lo trae en `event.livemode`.
 
 La lista completa está en [Pasar a producción](https://documentacion.unopago.com/desarrolladores/pasar-a-produccion).
