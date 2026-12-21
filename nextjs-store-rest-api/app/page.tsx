@@ -1,3 +1,4 @@
+import { AddToCartButton } from "@/components/add-to-cart-button";
 import { CURRENCY, products } from "@/lib/catalog";
 
 const priceFormat = new Intl.NumberFormat("es-VE", { style: "currency", currency: CURRENCY });
@@ -15,6 +16,7 @@ export default function CatalogPage() {
             <h2>{product.name}</h2>
             <p className="product-description">{product.description}</p>
             <p className="product-price">{priceFormat.format(product.price)}</p>
+            <AddToCartButton productId={product.id} />
           </li>
         ))}
       </ul>
