@@ -44,10 +44,14 @@ export type OrderItem = z.infer<typeof orderItemSchema>;
 export type Order = z.infer<typeof orderSchema>;
 type Store = z.infer<typeof storeSchema>;
 
-export type CheckoutEventType =
-  | "checkout_session_paid"
-  | "checkout_session_expired"
-  | "checkout_session_canceled";
+// Los únicos eventos que cambian un pedido. El webhook responde 200 a cualquier otro tipo,
+// también a checkout_session_partially_paid: UnoPago puede agregar eventos nuevos.
+export const checkoutEventTypeSchema = z.enum([
+  "checkout_session_paid",
+  "checkout_session_expired",
+  "checkout_session_canceled",
+]);
+export type CheckoutEventType = z.infer<typeof checkoutEventTypeSchema>;
 
 export type ApplyResult = "applied" | "ignored" | "duplicate" | "unknown_order";
 

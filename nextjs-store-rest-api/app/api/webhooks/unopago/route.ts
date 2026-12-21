@@ -1,18 +1,10 @@
 import { z } from "zod";
 import { requireEnv } from "@/lib/env";
-import { applyCheckoutEvent, type ApplyResult } from "@/lib/orders";
+import { applyCheckoutEvent, checkoutEventTypeSchema, type ApplyResult } from "@/lib/orders";
 import { isValidWebhookSignature } from "@/lib/webhook-signature";
 
 // El sobre que traen todas las entregas. Solo los campos que lee la tienda.
 const envelopeSchema = z.object({ id: z.string(), eventType: z.string(), data: z.unknown() });
-
-// Los únicos eventos que cambian un pedido. checkout_session_partially_paid y cualquier otro
-// tipo se responden igual con 200: UnoPago puede agregar eventos nuevos.
-const checkoutEventTypeSchema = z.enum([
-  "checkout_session_paid",
-  "checkout_session_expired",
-  "checkout_session_canceled",
-]);
 
 // externalId es null en una sesión creada sin él, por ejemplo por otra integración de tu cuenta.
 const checkoutEventDataSchema = z.object({
