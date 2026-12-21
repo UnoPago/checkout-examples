@@ -103,7 +103,13 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
     paidAt: null,
   };
-  await saveOrder(order);
+  try {
+    await saveOrder(order);
+  } catch (error) {
+    // La sesión ya existe en UnoPago: sin el pedido guardado nadie llega a ella, y vence sola.
+    console.error(`No se pudo guardar el pedido ${orderId}:`, error);
+    return Response.json({ message: PAYMENT_UNAVAILABLE }, { status: 502 });
+  }
 
   return Response.json({ orderId }, { status: 201 });
 }
