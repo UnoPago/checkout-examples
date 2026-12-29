@@ -1,0 +1,20 @@
+packages:
+  - "apps/*"
+
+# pnpm no corre el script de instalación de una dependencia sin permiso, y `pnpm install`
+# falla si queda alguno sin decidir. Solo corre el de la telemetría de Medusa, que muestra su
+# aviso, igual que en el proyecto que genera create-medusa-app.
+allowBuilds:
+  "@medusajs/telemetry": true
+  "@swc/core": false
+  esbuild: false
+  msgpackr-extract: false
+  protobufjs: false
+
+# Medusa necesita estos paquetes en el node_modules de la raíz: su panel de administración los
+# importa desde ahí. Lo documenta docs.medusajs.com/learn/configurations/pnpm.
+publicHoistPattern:
+  - "*@medusajs/*"
+  - "@tanstack/react-query"
+  - react-i18next
+  - react-router-dom

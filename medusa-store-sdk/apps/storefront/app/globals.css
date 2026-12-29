@@ -1,0 +1,214 @@
+:root {
+  --color-text: #1f2328;
+  --color-muted: #59636e;
+  --color-border: #d1d9e0;
+  --color-surface: #ffffff;
+  --color-background: #f6f8fa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+}
+
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.product-card h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.product-emoji {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.product-description {
+  flex: 1;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.product-price {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.panel {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.panel p {
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+}
+
+.order-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-line,
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.order-line {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-total {
+  font-weight: 600;
+}
+
+.payment-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.625rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-surface);
+  text-decoration: none;
+  background: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.button-secondary {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* El iframe lo crea el SDK, con su ancho y sin borde: la tienda solo le da el espacio. */
+.checkout-embed {
+  margin-top: 1.25rem;
+}
+
+.checkout-embed p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-nav a {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.add-to-cart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-muted);
+}
+
+.cart-line {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cart-line-name {
+  flex: 1 1 12rem;
+}
+
+.cart-line-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-line-controls .button {
+  padding: 0.25rem 0.75rem;
+}
+
+.cart-line-quantity {
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.cart-line-amount {
+  min-width: 6rem;
+  text-align: right;
+}
+
+.form-error {
+  margin: 0 0 1rem;
+  color: #b42318;
+}

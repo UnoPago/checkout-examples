@@ -1,0 +1,14 @@
+{
+  "name": "medusa-store-sdk",
+  "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "db:setup": "pnpm --filter backend db:setup",
+    "seed": "pnpm --filter backend seed"
+  }
+}
