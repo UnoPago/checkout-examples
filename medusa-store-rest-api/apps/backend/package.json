@@ -1,0 +1,28 @@
+{
+  "name": "backend",
+  "private": true,
+  "scripts": {
+    "dev": "medusa develop",
+    "build": "medusa build",
+    "start": "medusa start",
+    "db:setup": "medusa db:setup --db medusa-store-rest-api --no-interactive",
+    "seed": "medusa exec ./src/scripts/seed.ts"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.25.1",
+    "@medusajs/cli": "2.25.1",
+    "@medusajs/dashboard": "2.25.1",
+    "@medusajs/draft-order": "2.25.1",
+    "@medusajs/framework": "2.25.1",
+    "@medusajs/medusa": "2.25.1"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.32",
+    "@types/node": "^22.20.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5"
+  }
+}
